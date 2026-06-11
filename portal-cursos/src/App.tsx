@@ -5,6 +5,7 @@ import Inicio    from './pages/Inicio'
 import Cursos    from './pages/Cursos'
 import DetalleCurso from './pages/DetalleCurso'
 import Registro  from './pages/Registro'
+import Footer    from './components/Footer'
 
 function App() {
   return (
@@ -21,7 +22,9 @@ function App() {
           <Route path="/registro" element={<Registro />} />
           {/* Ruta comodín: si ninguna coincide, mostrar página de inicio */}
           <Route path="*"         element={<Inicio />} />
+         {/* <Route path="/footer"   element={<Footer />} /> */}
         </Routes>
+        <Footer />
       </div>
     </>
   )
