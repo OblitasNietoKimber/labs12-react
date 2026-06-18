@@ -34,6 +34,9 @@ function TarjetaCurso({ curso }: Props) {
           <p className="card-text">
             <small className="text-muted">⏱ {curso.duracion}</small>
           </p>
+          <p className="card-text">
+            <small className="text-muted">🏫 Aula: {curso.aula}</small>
+          </p>
         </div>
 
         <div className="card-footer">

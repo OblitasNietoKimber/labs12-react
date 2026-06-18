@@ -52,6 +52,16 @@ function Navbar() {
               </NavLink>
             </li>
 
+            <li className="nav-item">
+              <NavLink
+                className={({ isActive }) =>
+                  isActive ? "nav-link active fw-bold" : "nav-link"
+                }
+                to="/registro-curso">
+                Registro de Curso
+              </NavLink>
+            </li>
+
           </ul>
         </div>
       </div>

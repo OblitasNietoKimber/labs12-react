@@ -3,40 +3,18 @@ import { useState } from 'react'
 import type { Curso }    from '../types'
 import TarjetaCurso from '../components/TarjetaCurso'
 
-// Datos de ejemplo (en producción vendrían de una API REST)
-const listaCursos: Curso[] = [
-  {
-    id: 1,
-    titulo:      'JavaScript Avanzado',
-    descripcion: 'React, Angular, Node.js y más frameworks modernos.',
-    duracion:    '72 horas',
-    nivel:       'Avanzado',
-    imagen:      'https://placehold.co/400x200/C0392B/white?text=JavaScript'
-  },
-  {
-    id: 2,
-    titulo:      'Bases de Datos SQL',
-    descripcion: 'Diseño, consultas y optimización en PostgreSQL.',
-    duracion:    '48 horas',
-    nivel:       'Intermedio',
-    imagen:      'https://placehold.co/400x200/2980B9/white?text=SQL'
-  },
-  {
-    id: 3,
-    titulo:      'Python para Datos',
-    descripcion: 'Pandas, NumPy y visualización con Matplotlib.',
-    duracion:    '60 horas',
-    nivel:       'Básico',
-    imagen:      'https://placehold.co/400x200/27AE60/white?text=Python'
-  },
-]
+// La lista de cursos ahora llega por props desde App.tsx,
+// para que los cursos agregados en /registro-curso aparezcan aquí también.
+interface CursosProps {
+  cursos: Curso[]
+}
 
-function Cursos() {
+function Cursos({ cursos }: CursosProps) {
   // useState para el filtro de búsqueda
   const [filtro, setFiltro] = useState('')
 
   // Filtrar cursos en tiempo real según lo que escribe el usuario
-  const cursosFiltrados = listaCursos.filter(c =>
+  const cursosFiltrados = cursos.filter(c =>
     c.titulo.toLowerCase().includes(filtro.toLowerCase())
   )
 
@@ -68,7 +46,7 @@ function Cursos() {
         </p>
       )}
     </div>
-    
+
   )
 }
 
